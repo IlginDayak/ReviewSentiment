@@ -1,0 +1,32 @@
+[build-system]
+requires = ["flit_core >=3.2,<4"]
+build-backend = "flit_core.buildapi"
+
+[project]
+name = "review_sentiment"
+version = "0.0.1"
+description = "Classifies online reviews as positive, negative or neutral."
+authors = [
+  { name = "IlginDayak" },
+]
+
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    
+]
+requires-python = "~=3.14.0"
+
+
+[tool.ruff]
+line-length = 99
+src = ["review_sentiment"]
+include = ["pyproject.toml", "review_sentiment/**/*.py"]
+
+[tool.ruff.lint]
+extend-select = ["I"]  # Add import sorting
+
+[tool.ruff.lint.isort]
+known-first-party = ["review_sentiment"]
+force-sort-within-sections = true
+
